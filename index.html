@@ -3,1414 +3,443 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zari & Noor — Bridal Lehngas & Unstitched Luxury Store</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Zari & Noor | Bridal Lehngas & Unstitched Suits</title>
   <style>
-    :root {
-      --primary: #68182b;
-      --primary-dark: #450d1b;
-      --accent: #c89d2c;
-      --accent-light: #f6e7c1;
-      --bg: #fcf9f4;
-      --surface: #ffffff;
-      --text: #1f191a;
-      --muted: #6c6062;
-      --border: #e8ddd3;
-      --success: #1b7a48;
-      --danger: #c0392b;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #fdf9f4; color: #221a1c; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-    }
-    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
-
-    /* Top Strip */
-    .promo-strip {
-      background: var(--primary-dark);
-      color: #f9ebd0;
+    /* Top Offer Bar */
+    .top-strip {
+      background: #4a0e1d;
+      color: #f9e6c1;
       text-align: center;
-      font-size: 0.82rem;
-      padding: 8px 14px;
-      letter-spacing: 0.4px;
+      padding: 8px 12px;
+      font-size: 13px;
     }
-    .promo-strip strong { color: var(--accent); }
+    .top-strip b { color: #e5b84b; }
 
     /* Navbar */
-    header {
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #eaded3;
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.97);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 4%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
     }
-    .brand {
-      font-size: 1.95rem;
-      font-weight: 700;
-      color: var(--primary);
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .brand span { color: var(--accent); }
+    .logo { font-size: 26px; font-weight: 800; color: #6b152a; letter-spacing: 0.5px; }
+    .logo span { color: #c89628; }
 
-    .nav-links {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-tab {
-      background: transparent;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #f6efe7;
+      border: 1px solid #e4d5c6;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 13px;
       font-weight: 600;
-      color: var(--text);
       cursor: pointer;
-      transition: 0.2s;
+      color: #3a262b;
     }
-    .nav-tab:hover { background: #f5ede3; color: var(--primary); }
-    .nav-tab.active { background: var(--primary); color: #fff; }
+    .tab-btn.active, .tab-btn:hover {
+      background: #6b152a;
+      color: #ffffff;
+      border-color: #6b152a;
+    }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .search-input {
+    .nav-right { display: flex; gap: 10px; align-items: center; }
+    .search-box {
       padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 0.86rem;
+      border: 1px solid #d9c8b8;
+      border-radius: 20px;
+      font-size: 13px;
       width: 210px;
       outline: none;
     }
-    .search-input:focus { border-color: var(--primary); }
-
-    .icon-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text);
-    }
-    .icon-btn.cart-trigger {
-      background: var(--primary);
+    .cart-button {
+      background: #6b152a;
       color: #fff;
-      border-color: var(--primary);
-    }
-    .pill-count {
-      background: var(--accent);
-      color: #1f1404;
-      font-size: 0.75rem;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 20px;
       font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .cart-badge {
+      background: #e5b84b;
+      color: #241604;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-left: 5px;
+      font-size: 12px;
     }
 
     /* Hero Banner */
     .hero {
-      background: linear-gradient(115deg, #3e0b17 0%, #6d192d 55%, #8f631e 100%);
+      background: linear-gradient(120deg, #4a0e1d, #7a1c33, #9c6b21);
       color: #fff;
-      padding: 46px 4%;
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 28px;
-      align-items: center;
-    }
-    .hero-eyebrow {
-      display: inline-block;
-      background: rgba(200, 157, 44, 0.22);
-      border: 1px solid var(--accent);
-      color: #fae3a4;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 12px;
-    }
-    .hero h1 { font-size: 2.9rem; line-height: 1.1; margin-bottom: 12px; }
-    .hero p { color: #f1e3e6; max-width: 560px; font-size: 0.96rem; margin-bottom: 20px; }
-    .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-gold {
-      background: var(--accent);
-      color: #1e1303;
-      border: none;
-      padding: 11px 22px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-    .btn-gold:hover { filter: brightness(1.06); }
-    .btn-ghost {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.4);
-      padding: 11px 22px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-    .hero-stats {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 14px;
-      padding: 20px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .stat-box strong { display: block; font-size: 1.5rem; color: #fae3a4; font-family: 'Cormorant Garamond', serif; }
-    .stat-box span { font-size: 0.8rem; color: #efe1e4; }
-
-    /* Main Container */
-    .wrapper {
-      max-width: 1360px;
-      margin: 28px auto;
-      padding: 0 4%;
-    }
-    .store-layout {
-      display: grid;
-      grid-template-columns: 250px 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    /* Sidebar Filters */
-    .filters-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      position: sticky;
-      top: 80px;
-    }
-    .filter-block { margin-bottom: 18px; }
-    .filter-block h4 {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-    .chip-list { display: flex; flex-direction: column; gap: 4px; }
-    .chip-btn {
-      text-align: left;
-      background: transparent;
-      border: none;
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      cursor: pointer;
-      color: var(--text);
-    }
-    .chip-btn:hover { background: #f7efe6; }
-    .chip-btn.active { background: var(--primary); color: #fff; font-weight: 600; }
-    select, input[type="range"] {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-family: inherit;
-      font-size: 0.86rem;
-    }
-
-    /* Catalog Toolbar */
-    .toolbar {
+      padding: 42px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .hero-text { max-width: 620px; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid #e5b84b;
+      color: #fae19e;
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 36px; margin-bottom: 10px; line-height: 1.2; }
+    .hero p { font-size: 15px; color: #f3e4e7; margin-bottom: 18px; }
+    .btn-gold {
+      background: #e5b84b;
+      color: #221403;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-white {
+      background: transparent;
+      color: #fff;
+      border: 1px solid #fff;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1320px;
+      margin: 28px auto;
+      padding: 0 5%;
+    }
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
       flex-wrap: wrap;
       gap: 10px;
     }
-    .toolbar h2 { font-size: 2rem; color: var(--primary); }
-    .toolbar-right { display: flex; align-items: center; gap: 12px; }
-
-    /* Product Grid */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 20px;
+    .section-bar h2 { font-size: 26px; color: #6b152a; }
+    .filter-controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    .filter-controls select {
+      padding: 8px 12px;
+      border: 1px solid #d9c8b8;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
     }
-    .product-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+
+    /* Product Cards Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #eaded3;
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
     }
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 26px rgba(69, 13, 27, 0.09);
-    }
-    .art-box {
+    .card:hover { transform: translateY(-4px); }
+    .img-holder {
       position: relative;
-      height: 270px;
+      height: 310px;
+      background: #efe5dc;
       overflow: hidden;
-      cursor: pointer;
     }
-    .art-box svg {
+    .img-holder img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
-      transition: transform 0.35s ease;
     }
-    .product-card:hover .art-box svg { transform: scale(1.04); }
-
-    .tag-left {
+    .badge-top {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: var(--primary);
+      background: #6b152a;
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 12px;
     }
-    .tag-discount {
+    .badge-off {
       position: absolute;
       bottom: 10px;
-      left: 10px;
-      background: var(--accent);
-      color: #1f1404;
-      font-size: 0.72rem;
-      font-weight: 700;
+      right: 10px;
+      background: #e5b84b;
+      color: #1f1303;
+      font-size: 11px;
+      font-weight: 800;
       padding: 3px 8px;
       border-radius: 6px;
     }
-    .wish-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255,255,255,0.92);
-      cursor: pointer;
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }
-    .wish-btn.liked { color: #d62828; }
-
-    .card-content {
+    .card-body {
       padding: 15px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
-    .meta-line {
-      font-size: 0.75rem;
+    .cat-label {
+      font-size: 11px;
       font-weight: 700;
-      color: var(--accent);
+      color: #b8841e;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
-    .dress-name {
-      font-size: 1.24rem;
-      margin: 3px 0 6px;
-      color: var(--text);
-      cursor: pointer;
+    .title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 4px 0 6px;
+      color: #221a1c;
     }
-    .dress-name:hover { color: var(--primary); }
-    .dress-specs {
-      font-size: 0.82rem;
-      color: var(--muted);
+    .desc {
+      font-size: 13px;
+      color: #665a5d;
       margin-bottom: 12px;
       flex: 1;
     }
-    .price-row {
+    .price-area {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
       margin-bottom: 12px;
     }
-    .current-price { font-size: 1.12rem; font-weight: 700; color: var(--primary); }
-    .old-price { font-size: 0.84rem; color: var(--muted); text-decoration: line-through; }
+    .price-now { font-size: 18px; font-weight: 800; color: #6b152a; }
+    .price-old { font-size: 13px; color: #8c7f82; text-decoration: line-through; }
 
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .btn-quick-add {
-      background: var(--primary);
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-add {
+      background: #6b152a;
       color: #fff;
       border: none;
-      padding: 9px 10px;
-      border-radius: 8px;
-      font-size: 0.82rem;
+      padding: 9px;
+      border-radius: 7px;
       font-weight: 600;
+      font-size: 13px;
       cursor: pointer;
     }
-    .btn-quick-add:hover { background: var(--primary-dark); }
-    .btn-details {
-      background: var(--bg);
-      color: var(--primary);
-      border: 1px solid var(--primary);
-      padding: 9px 10px;
-      border-radius: 8px;
-      font-size: 0.82rem;
+    .btn-add:hover { background: #4a0e1d; }
+    .btn-opt {
+      background: #fdf9f4;
+      color: #6b152a;
+      border: 1px solid #6b152a;
+      padding: 9px;
+      border-radius: 7px;
       font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-details:hover { background: #f6ece2; }
-
-    /* Orders View */
-    .orders-section {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-    }
-    .order-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-      background: var(--bg);
-    }
-
-    /* Modals */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(18, 8, 10, 0.62);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-      padding: 16px;
-    }
-    .backdrop.open { display: flex; }
-    .modal-box {
-      background: #fff;
-      border-radius: 16px;
-      max-width: 820px;
-      width: 100%;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 24px;
-      position: relative;
-    }
-    .close-x {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: #f2e8df;
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-    .detail-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 24px;
-      align-items: start;
-    }
-    .detail-art {
-      height: 360px;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .detail-art svg { width: 100%; height: 100%; }
-
-    .opt-block { margin: 14px 0; }
-    .opt-block label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-    .pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
-    .choice-pill {
-      padding: 8px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-    .choice-pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      font-weight: 600;
-    }
-    .addon-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #fbf5ea;
-      border: 1px dashed var(--accent);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 13px;
       cursor: pointer;
     }
 
     /* Cart Drawer */
-    .drawer-overlay {
+    .cart-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.48);
+      background: rgba(0,0,0,0.5);
       display: none;
       justify-content: flex-end;
-      z-index: 250;
+      z-index: 200;
     }
-    .drawer-overlay.open { display: flex; }
-    .cart-panel {
+    .cart-overlay.open { display: flex; }
+    .cart-drawer {
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       background: #fff;
       height: 100%;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      padding: 20px;
     }
-    .cart-top {
+    .cart-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #eaded3;
       padding-bottom: 10px;
     }
-    .free-ship-banner {
-      background: #f6ede0;
-      color: var(--primary);
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-align: center;
-      padding: 8px;
-      border-radius: 8px;
-      margin: 10px 0;
+    .close-btn {
+      background: #f2e8df;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
     }
-    .cart-list {
-      flex: 1;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-    .bag-item {
+    .cart-items { flex: 1; overflow-y: auto; margin: 10px 0; }
+    .cart-row {
       display: flex;
       gap: 12px;
       padding: 12px 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #eee;
       align-items: center;
     }
-    .bag-thumb {
-      width: 64px;
-      height: 78px;
-      border-radius: 8px;
-      overflow: hidden;
-      flex-shrink: 0;
+    .cart-row img {
+      width: 65px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 6px;
     }
-    .bag-thumb svg { width: 100%; height: 100%; }
-    .bag-info { flex: 1; }
-    .bag-title { font-weight: 700; font-size: 0.9rem; }
-    .bag-sub { font-size: 0.76rem; color: var(--muted); }
-    .bag-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 6px;
-    }
-    .qty-box { display: flex; align-items: center; gap: 8px; }
-    .q-btn {
+    .cart-info { flex: 1; }
+    .cart-info h4 { font-size: 14px; margin-bottom: 3px; }
+    .cart-info small { color: #666; font-size: 12px; display: block; }
+    .qty-bar { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .qty-bar button {
       width: 24px;
       height: 24px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-weight: 700;
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+      border-radius: 4px;
       cursor: pointer;
-    }
-    .del-btn {
-      background: none;
-      border: none;
-      color: var(--danger);
-      font-size: 0.78rem;
-      cursor: pointer;
-      font-weight: 600;
+      font-weight: bold;
     }
 
-    .cart-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-    }
-    .promo-line { display: flex; gap: 6px; margin-bottom: 8px; }
-    .promo-line input {
-      flex: 1;
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.84rem;
-    }
-    .totals-row {
+    .checkout-area { border-top: 1px solid #eaded3; padding-top: 12px; }
+    .promo-box { display: flex; gap: 6px; margin-bottom: 10px; }
+    .promo-box input { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; }
+    .line-item { display: flex; justify-content: space-between; font-size: 14px; margin: 4px 0; }
+    .total-line {
       display: flex;
       justify-content: space-between;
-      font-size: 0.86rem;
-      margin: 3px 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #6b152a;
+      border-top: 1px dashed #ccc;
+      padding-top: 8px;
+      margin: 8px 0 12px;
     }
-    .grand-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--primary);
-      border-top: 1px dashed var(--border);
-      padding-top: 6px;
-      margin: 6px 0 10px;
-    }
-    .checkout-inputs input {
+    .form-field {
       width: 100%;
       padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 7px;
-      font-size: 0.84rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 13px;
     }
 
-    /* Toast */
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 15px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 720px;
+      width: 100%;
+      padding: 22px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-flex { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; }
+    .modal-flex img { width: 100%; height: 320px; object-fit: cover; border-radius: 8px; }
+    .pill-btn {
+      padding: 7px 13px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background: #f9f5f0;
+      cursor: pointer;
+      font-size: 13px;
+      margin-right: 6px;
+      margin-top: 6px;
+    }
+    .pill-btn.selected { background: #6b152a; color: #fff; border-color: #6b152a; }
+
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--primary-dark);
+      background: #221a1c;
       color: #fff;
       padding: 10px 20px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      z-index: 400;
+      border-radius: 20px;
+      font-size: 13px;
       display: none;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      z-index: 500;
     }
 
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; }
-      .store-layout { grid-template-columns: 1fr; }
-      .filters-card { position: static; }
-      .detail-grid { grid-template-columns: 1fr; }
+    @media (max-width: 768px) {
+      .modal-flex { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <div class="promo-strip">
-    Free Nationwide Cash on Delivery Above Rs. 15,000 • Apply Code <strong>NOOR10</strong> for Extra 10% OFF
+  <div class="top-strip">
+    Free Nationwide Delivery Above Rs. 15,000 | Use Coupon <b>NOOR10</b> for 10% OFF
   </div>
 
-  <header>
-    <a class="brand" onclick="switchView('store', 'All')">Zari <span>&</span> Noor</a>
-
-    <nav class="nav-links">
-      <button class="nav-tab active" data-nav="All" onclick="switchView('store', 'All')">All Dresses</button>
-      <button class="nav-tab" data-nav="Bridal Lehnga" onclick="switchView('store', 'Bridal Lehnga')">Bridal Lehngas</button>
-      <button class="nav-tab" data-nav="Unstitched 3-Piece" onclick="switchView('store', 'Unstitched 3-Piece')">Unstitched Suits</button>
-      <button class="nav-tab" data-nav="Festive Wear" onclick="switchView('store', 'Festive Wear')">Festive & Ghararas</button>
-      <button class="nav-tab" data-nav="orders" onclick="switchView('orders')">My Orders (<span id="orderCountTab">0</span>)</button>
-    </nav>
-
-    <div class="header-right">
-      <input type="text" class="search-input" id="searchBox" placeholder="Search lehnga, lawn, velvet..." />
-      <button class="icon-btn" onclick="toggleWishlistFilter()" id="wishFilterBtn">
-        ♥ <span id="wishCount">0</span>
-      </button>
-      <button class="icon-btn cart-trigger" onclick="openCart(true)">
-        Bag <span class="pill-count" id="bagCount">0</span>
-      </button>
+  <header class="navbar">
+    <div class="logo">Zari <span>&</span> Noor</div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="filterCategory('All', this)">All Dresses</button>
+      <button class="tab-btn" onclick="filterCategory('Bridal Lehnga', this)">Bridal Lehngas</button>
+      <button class="tab-btn" onclick="filterCategory('Unstitched 3-Piece', this)">Unstitched Suits</button>
+      <button class="tab-btn" onclick="filterCategory('Festive Wear', this)">Festive & Ghararas</button>
+    </div>
+    <div class="nav-right">
+      <input type="text" class="search-box" id="searchInput" placeholder="Search lehnga, velvet, lawn..." onkeyup="renderProducts()" />
+      <button class="cart-button" onclick="toggleCart(true)">Bag <span class="cart-badge" id="cartCount">0</span></button>
     </div>
   </header>
 
-  <!-- Hero Banner -->
-  <section class="hero" id="heroBanner">
-    <div>
-      <span class="hero-eyebrow">Luxury Bridal & Unstitched House</span>
-      <h1>Handcrafted Bridal Lehngas & Pure Unstitched Suits</h1>
-      <p>Browse our complete collection of zardozi bridal lehngas, velvet shawls, and embroidered 3-piece unstitched lawn & raw silk suits. Order unstitched or custom-stitched—zero login needed.</p>
-      <div class="hero-cta">
-        <button class="btn-gold" onclick="switchView('store', 'Bridal Lehnga')">Shop Bridal Lehngas</button>
-        <button class="btn-ghost" onclick="switchView('store', 'Unstitched 3-Piece')">Shop Unstitched 3-Pc</button>
-        <button class="btn-ghost" onclick="openModal('archModal')">SA Architecture Blueprint</button>
-      </div>
-    </div>
-    <div class="hero-stats">
-      <div class="stat-box"><strong>10+ Designs</strong><span>Bridal, Festive & Unstitched</span></div>
-      <div class="stat-box"><strong>Custom Fit</strong><span>Unstitched or XS–XL Tailored</span></div>
-      <div class="stat-box"><strong>Cash on Delivery</strong><span>Instant Guest Checkout</span></div>
-      <div class="stat-box"><strong>Layered SA</strong><span>Repository + Decorator + Observer</span></div>
+  <section class="hero">
+    <div class="hero-text">
+      <span class="hero-tag">BRIDAL & UNSTITCHED COLLECTION 2026</span>
+      <h1>Luxury Bridal Lehngas & Unstitched 3-Piece Suits</h1>
+      <p>Shop handcrafted zardozi bridal lehngas, velvet shawls, and embroidered unstitched lawn & raw silk suits. Select unstitched fabric or custom-tailored stitching with instant Cash on Delivery—no login required.</p>
+      <button class="btn-gold" onclick="filterCategory('Bridal Lehnga')">Shop Bridal Lehngas</button>
+      <button class="btn-white" onclick="openModal('saModal')">SA Architecture Info</button>
     </div>
   </section>
 
-  <!-- Main Store View -->
-  <div class="wrapper" id="storeView">
-    <div class="store-layout">
-      <!-- Sidebar -->
-      <aside class="filters-card">
-        <div class="filter-block">
-          <h4>Category</h4>
-          <div class="chip-list">
-            <button class="chip-btn active" data-cat="All" onclick="setCategory('All')">All Collections (10)</button>
-            <button class="chip-btn" data-cat="Bridal Lehnga" onclick="setCategory('Bridal Lehnga')">Bridal Lehngas (4)</button>
-            <button class="chip-btn" data-cat="Unstitched 3-Piece" onclick="setCategory('Unstitched 3-Piece')">Unstitched 3-Piece (4)</button>
-            <button class="chip-btn" data-cat="Festive Wear" onclick="setCategory('Festive Wear')">Festive & Ghararas (2)</button>
-          </div>
-        </div>
-
-        <div class="filter-block">
-          <h4>Fabric</h4>
-          <select id="fabricSelect" onchange="renderStore()">
-            <option value="All">All Fabrics</option>
-            <option value="Velvet">Micro Velvet</option>
-            <option value="Raw Silk">Korean Raw Silk</option>
-            <option value="Chiffon">Pure Chiffon</option>
-            <option value="Lawn">Embroidered Swiss Lawn</option>
-          </select>
-        </div>
-
-        <div class="filter-block">
-          <h4>Max Budget: Rs. <span id="budgetLabel">90,000</span></h4>
-          <input type="range" id="budgetSlider" min="5000" max="90000" step="1000" value="90000" oninput="updateBudget(this.value)" />
-        </div>
-
-        <div class="filter-block">
-          <h4>Sort Price</h4>
-          <select id="sortSelect" onchange="renderStore()">
-            <option value="default">Featured First</option>
-            <option value="asc">Price: Low to High</option>
-            <option value="desc">Price: High to Low</option>
-          </select>
-        </div>
-
-        <button class="btn-details" style="width:100%;" onclick="resetAllFilters()">Reset Filters</button>
-      </aside>
-
-      <!-- Products Area -->
-      <section>
-        <div class="toolbar">
-          <h2 id="catalogHeading">All Collections</h2>
-          <span id="itemCounter" style="color:var(--muted); font-size:0.88rem;">Showing 10 products</span>
-        </div>
-        <div class="product-grid" id="catalogGrid"></div>
-      </section>
-    </div>
-  </div>
-
-  <!-- Order History View -->
-  <div class="wrapper">
-    <section class="orders-section" id="ordersView">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-        <h2 style="font-size:2rem; color:var(--primary);">Your Placed Orders (Guest Tracking)</h2>
-        <button class="btn-details" onclick="switchView('store', 'All')">← Continue Shopping</button>
-      </div>
-      <div id="ordersList"></div>
-    </section>
-  </div>
-
-  <!-- Product Detail & Customizer Modal -->
-  <div class="backdrop" id="detailModal">
-    <div class="modal-box">
-      <button class="close-x" onclick="closeModal('detailModal')">×</button>
-      <div class="detail-grid" id="detailModalBody"></div>
-    </div>
-  </div>
-
-  <!-- Order Confirmation Receipt Modal -->
-  <div class="backdrop" id="receiptModal">
-    <div class="modal-box" style="max-width:520px;">
-      <button class="close-x" onclick="closeModal('receiptModal')">×</button>
-      <div id="receiptBody"></div>
-    </div>
-  </div>
-
-  <!-- Software Architecture Info Modal -->
-  <div class="backdrop" id="archModal">
-    <div class="modal-box">
-      <button class="close-x" onclick="closeModal('archModal')">×</button>
-      <h2 style="color:var(--primary); font-size:2rem; margin-bottom:8px;">Software Architecture Overview</h2>
-      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:16px;">
-        Built using a decoupled <strong>3-Layer Client Architecture</strong> with three core design patterns:
-      </p>
-      <div style="display:grid; gap:12px; font-size:0.88rem;">
-        <div style="background:var(--bg); padding:14px; border-radius:10px; border-left:4px solid var(--primary);">
-          <strong>1. Repository Pattern (Data Layer):</strong> <code>CatalogRepository</code> manages all Bridal Lehnga & Unstitched SKU records cleanly separated from DOM rendering.
-        </div>
-        <div style="background:var(--bg); padding:14px; border-radius:10px; border-left:4px solid var(--accent);">
-          <strong>2. Decorator Pattern (Pricing Engine):</strong> <code>OutfitPricingDecorator</code> dynamically adds Tailored Stitching (+Rs. 3,500) and Bridal Dupatta (+Rs. 2,500) on top of base unstitched prices.
-        </div>
-        <div style="background:var(--bg); padding:14px; border-radius:10px; border-left:4px solid var(--success);">
-          <strong>3. Observer Pattern (Cart & Order State):</strong> <code>BagStore</code> notifies the Navbar Bag badge, Free Shipping bar, Cart drawer, and Order History on every state update.
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Slide-Out Shopping Bag Drawer -->
-  <div class="drawer-overlay" id="cartDrawer">
-    <div class="cart-panel">
-      <div class="cart-top">
-        <h3 style="font-size:1.55rem; color:var(--primary);">Shopping Bag</h3>
-        <button class="close-x" style="position:static;" onclick="openCart(false)">×</button>
-      </div>
-
-      <div class="free-ship-banner" id="shipProgress">Add outfits to unlock FREE Delivery!</div>
-
-      <div class="cart-list" id="bagItemsList"></div>
-
-      <div class="cart-footer" id="bagFooter">
-        <div class="promo-line">
-          <input type="text" id="couponField" placeholder="Promo code: NOOR10" />
-          <button class="btn-quick-add" onclick="applyCoupon()">Apply</button>
-        </div>
-        <div class="totals-row"><span>Subtotal</span><span id="sumSubtotal">Rs. 0</span></div>
-        <div class="totals-row"><span>Discount</span><span id="sumDiscount" style="color:var(--success);">- Rs. 0</span></div>
-        <div class="totals-row"><span>Shipping</span><span id="sumShipping">Rs. 250</span></div>
-        <div class="grand-row"><span>Total Payable</span><span id="sumGrand">Rs. 0</span></div>
-
-        <div class="checkout-inputs">
-          <input type="text" id="buyerName" placeholder="Your Full Name *" />
-          <input type="text" id="buyerPhone" placeholder="Mobile / WhatsApp Number *" />
-          <input type="text" id="buyerCityAddress" placeholder="Complete Address & City (e.g. Lahore) *" />
-          <button class="btn-gold" style="width:100%;" onclick="submitOrder()">Place Order (Cash on Delivery)</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toastMsg">Added to bag!</div>
-
-  <script>
-    /* =========================================================================
-       VISUAL ILLUSTRATION GENERATOR (Self-Contained Luxury Dress Artworks)
-       ========================================================================= */
-    function generateOutfitArtwork(item) {
-      const isLehnga = item.category === "Bridal Lehnga";
-      const isUnstitched = item.category === "Unstitched 3-Piece";
-
-      if (isLehnga) {
-        return `
-          <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bg-${item.id}" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="${item.c1}"/>
-                <stop offset="100%" stop-color="${item.c2}"/>
-              </linearGradient>
-              <pattern id="zari-${item.id}" width="24" height="24" patternUnits="userSpaceOnUse">
-                <circle cx="12" cy="12" r="2" fill="${item.gold}" fill-opacity="0.45"/>
-                <path d="M12 2 L15 12 L12 22 L9 12 Z" fill="none" stroke="${item.gold}" stroke-width="0.7" stroke-opacity="0.35"/>
-              </pattern>
-            </defs>
-            <rect width="400" height="320" fill="url(#bg-${item.id})"/>
-            <rect width="400" height="320" fill="url(#zari-${item.id})"/>
-            <!-- Choli / Blouse -->
-            <path d="M162 52 L238 52 L248 106 L152 106 Z" fill="${item.c2}" stroke="${item.gold}" stroke-width="2.5"/>
-            <path d="M178 52 Q200 82 222 52" fill="none" stroke="${item.gold}" stroke-width="2.5"/>
-            <!-- Flared Bridal Lehnga Skirt -->
-            <path d="M152 112 L248 112 L322 288 L78 288 Z" fill="${item.c1}" stroke="${item.gold}" stroke-width="3"/>
-            <path d="M152 112 L322 288 M248 112 L78 288 M200 112 L200 288 M176 112 L138 288 M224 112 L262 288" stroke="${item.gold}" stroke-width="1.2" stroke-opacity="0.55"/>
-            <!-- Heavy Zardozi Hem Border -->
-            <path d="M88 262 L312 262 L322 288 L78 288 Z" fill="${item.gold}" fill-opacity="0.85"/>
-            <text x="200" y="308" text-anchor="middle" fill="#fff" font-size="11" font-family="sans-serif" letter-spacing="2" opacity="0.85">${item.fabric.toUpperCase()} • BRIDAL LEHNGA</text>
-          </svg>`;
-      }
-
-      if (isUnstitched) {
-        return `
-          <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="ubg-${item.id}" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="${item.c1}"/>
-                <stop offset="100%" stop-color="${item.c2}"/>
-              </linearGradient>
-            </defs>
-            <rect width="400" height="320" fill="url(#ubg-${item.id})"/>
-            <!-- 3-Piece Unstitched Folded Fabric Stacks -->
-            <rect x="75" y="55" width="170" height="210" rx="10" fill="${item.c2}" stroke="${item.gold}" stroke-width="2.5" transform="rotate(-5 160 160)"/>
-            <rect x="125" y="65" width="175" height="205" rx="10" fill="${item.c1}" stroke="${item.gold}" stroke-width="2.5" transform="rotate(4 210 165)"/>
-            <!-- Embroidered Neckline Patch -->
-            <path d="M185 88 L235 88 L228 158 L210 172 L192 158 Z" fill="none" stroke="${item.gold}" stroke-width="2.5"/>
-            <circle cx="210" cy="122" r="10" fill="none" stroke="${item.gold}" stroke-width="2"/>
-            <!-- Dupatta Ribbon -->
-            <path d="M90 225 Q200 195 315 230" fill="none" stroke="${item.gold}" stroke-width="6" stroke-dasharray="8 4"/>
-            <text x="200" y="304" text-anchor="middle" fill="#fff" font-size="11" font-family="sans-serif" letter-spacing="2" opacity="0.9">UNSTITCHED 3-PIECE • ${item.fabric.toUpperCase()}</text>
-          </svg>`;
-      }
-
-      return `
-        <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="fbg-${item.id}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${item.c1}"/>
-              <stop offset="100%" stop-color="${item.c2}"/>
-            </linearGradient>
-          </defs>
-          <rect width="400" height="320" fill="url(#fbg-${item.id})"/>
-          <!-- Long Kurti / Pishwas Silhouette -->
-          <path d="M160 48 L240 48 L268 265 L132 265 Z" fill="${item.c2}" stroke="${item.gold}" stroke-width="2.5"/>
-          <path d="M182 48 L200 84 L218 48" fill="none" stroke="${item.gold}" stroke-width="2.5"/>
-          <rect x="136" y="242" width="128" height="23" fill="${item.gold}" fill-opacity="0.8"/>
-          <circle cx="200" cy="145" r="24" fill="none" stroke="${item.gold}" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="200" y="304" text-anchor="middle" fill="#fff" font-size="11" font-family="sans-serif" letter-spacing="2" opacity="0.9">FESTIVE COUTURE • ${item.fabric.toUpperCase()}</text>
-        </svg>`;
-    }
-
-    /* =========================================================================
-       1. REPOSITORY LAYER (Catalog Data)
-       ========================================================================= */
-    class CatalogRepository {
-      constructor() {
-        this.items = [
-          {
-            id: "ZN-01",
-            name: "Maharani Crimson Bridal Lehnga",
-            category: "Bridal Lehnga",
-            fabric: "Velvet",
-            price: 78000,
-            oldPrice: 92000,
-            badge: "Bridal Bestseller",
-            c1: "#6e0d25", c2: "#3b0613", gold: "#e5b94c",
-            specs: "Heavy Zardozi Micro-Velvet Lehnga, Embellished Choli & Double Border Organza Dupatta."
-          },
-          {
-            id: "ZN-02",
-            name: "Noor-e-Sahar Emerald Bridal Lehnga",
-            category: "Bridal Lehnga",
-            fabric: "Raw Silk",
-            price: 65000,
-            oldPrice: 76000,
-            badge: "Mehndi / Barat",
-            c1: "#0f4c3a", c2: "#07291f", gold: "#e6c15a",
-            specs: "Pure Korean Raw Silk 16-Kali Flared Lehnga with Dabka & Naqshi Handwork."
-          },
-          {
-            id: "ZN-03",
-            name: "Gulbahar Rose Unstitched 3-Piece",
-            category: "Unstitched 3-Piece",
-            fabric: "Lawn",
-            price: 6400,
-            oldPrice: 7800,
-            badge: "Unstitched",
-            c1: "#8c2f4b", c2: "#57192c", gold: "#f2cf7e",
-            specs: "Embroidered Lawn Shirt (3m), Dyed Cambric Trouser (2.5m) & Silk Dupatta (2.5m)."
-          },
-          {
-            id: "ZN-04",
-            name: "Saffron Banarasi Unstitched 3-Piece",
-            category: "Unstitched 3-Piece",
-            fabric: "Raw Silk",
-            price: 11500,
-            oldPrice: 13900,
-            badge: "Unstitched Luxury",
-            c1: "#8a4b08", c2: "#4d2803", gold: "#f5d061",
-            specs: "Woven Jacquard Raw Silk Unstitched Suit with Zari Organza Patti & Tissue Dupatta."
-          },
-          {
-            id: "ZN-05",
-            name: "Mehrunnisa Velvet Unstitched Shawl Suit",
-            category: "Unstitched 3-Piece",
-            fabric: "Velvet",
-            price: 14800,
-            oldPrice: 18000,
-            badge: "Winter Unstitched",
-            c1: "#4a1942", c2: "#260b22", gold: "#e5be53",
-            specs: "5000-Grade Micro Velvet Unstitched Shirt, Raw Silk Trouser & 4-Border Velvet Shawl."
-          },
-          {
-            id: "ZN-06",
-            name: "Sitara Champagne Walima Lehnga",
-            category: "Bridal Lehnga",
-            fabric: "Chiffon",
-            price: 56000,
-            oldPrice: 68000,
-            badge: "Walima Special",
-            c1: "#7a5c38", c2: "#42301b", gold: "#fae094",
-            specs: "Pure Crinkle Chiffon Reception Lehnga with Silver-Gold Pearl & Crystal Embroidery."
-          },
-          {
-            id: "ZN-07",
-            name: "Zoya Midnight Blue Festive Pishwas",
-            category: "Festive Wear",
-            fabric: "Chiffon",
-            price: 19500,
-            oldPrice: 23500,
-            badge: "Party Wear",
-            c1: "#162b52", c2: "#0a152b", gold: "#e8c258",
-            specs: "Long Flared Chiffon Pishwas with Tilla Neckline, Raw Silk Pants & Kiran Dupatta."
-          },
-          {
-            id: "ZN-08",
-            name: "Firoza Teal Unstitched Lawn Suit",
-            category: "Unstitched 3-Piece",
-            fabric: "Lawn",
-            price: 5900,
-            oldPrice: 7200,
-            badge: "Daily Luxury",
-            c1: "#135d66", c2: "#083338", gold: "#f0cb69",
-            specs: "Schiffli Embroidered Swiss Lawn Front, Printed Back/Sleeves & Chiffon Dupatta."
-          },
-          {
-            id: "ZN-09",
-            name: "Rani Pink Gota Gharara Set",
-            category: "Festive Wear",
-            fabric: "Raw Silk",
-            price: 22500,
-            oldPrice: 27000,
-            badge: "Dholki Edit",
-            c1: "#961b52", c2: "#520b2b", gold: "#f7d574",
-            specs: "Traditional Hand-Gota Short Kurti with Double-Flared Raw Silk Gharara."
-          },
-          {
-            id: "ZN-10",
-            name: "Shahi Maroon Gold Bridal Lehnga",
-            category: "Bridal Lehnga",
-            fabric: "Velvet",
-            price: 84000,
-            oldPrice: 98000,
-            badge: "Royal Couture",
-            c1: "#570d1d", c2: "#2b050d", gold: "#ecc252",
-            specs: "Signature Royal Maroon Bridal Lehnga with 12-Inch Hand-Embroidered Zardozi Border."
-          }
-        ];
-      }
-
-      getAll() { return this.items; }
-      findById(id) { return this.items.find(i => i.id === id); }
-    }
-
-    /* =========================================================================
-       2. DECORATOR PATTERN (Custom Stitching & Add-ons Pricing)
-       ========================================================================= */
-    class OutfitPricingDecorator {
-      static STITCH_COST = 3500;
-      static DUPATTA_COST = 2500;
-
-      static computePrice(basePrice, config) {
-        let total = basePrice;
-        if (config.stitchType === "Custom Stitched") total += this.STITCH_COST;
-        if (config.heavyDupatta) total += this.DUPATTA_COST;
-        return total;
-      }
-    }
-
-    /* =========================================================================
-       3. OBSERVER PATTERN (Shopping Bag & Orders State)
-       ========================================================================= */
-    class BagStore {
-      constructor() {
-        this.bag = JSON.parse(localStorage.getItem("zn_bag_v2")) || [];
-        this.wishlist = JSON.parse(localStorage.getItem("zn_wish_v2")) || [];
-        this.orders = JSON.parse(localStorage.getItem("zn_orders_v2")) || [];
-        this.promoPercent = 0;
-        this.listeners = [];
-      }
-
-      subscribe(fn) { this.listeners.push(fn); }
-      notify() {
-        localStorage.setItem("zn_bag_v2", JSON.stringify(this.bag));
-        localStorage.setItem("zn_wish_v2", JSON.stringify(this.wishlist));
-        localStorage.setItem("zn_orders_v2", JSON.stringify(this.orders));
-        this.listeners.forEach(fn => fn(this));
-      }
-
-      addToBag(product, config = { stitchType: "Unstitched", size: "M", heavyDupatta: false }) {
-        const finalUnit = OutfitPricingDecorator.computePrice(product.price, config);
-        const key = `${product.id}_${config.stitchType}_${config.size}_${config.heavyDupatta}`;
-        const found = this.bag.find(b => b.key === key);
-
-        if (found) {
-          found.qty += 1;
-        } else {
-          this.bag.push({
-            key,
-            id: product.id,
-            name: product.name,
-            category: product.category,
-            fabric: product.fabric,
-            c1: product.c1, c2: product.c2, gold: product.gold,
-            stitchType: config.stitchType,
-            size: config.stitchType === "Custom Stitched" ? config.size : "Unstitched Fabric",
-            heavyDupatta: config.heavyDupatta,
-            unitPrice: finalUnit,
-            qty: 1
-          });
-        }
-        this.notify();
-      }
-
-      changeQty(key, delta) {
-        const item = this.bag.find(b => b.key === key);
-        if (!item) return;
-        item.qty += delta;
-        if (item.qty <= 0) {
-          this.bag = this.bag.filter(b => b.key !== key);
-        }
-        this.notify();
-      }
-
-      removeItem(key) {
-        this.bag = this.bag.filter(b => b.key !== key);
-        this.notify();
-      }
-
-      toggleWish(id) {
-        if (this.wishlist.includes(id)) {
-          this.wishlist = this.wishlist.filter(w => w !== id);
-        } else {
-          this.wishlist.push(id);
-        }
-        this.notify();
-      }
-
-      applyCoupon(code) {
-        if (code.trim().toUpperCase() === "NOOR10") {
-          this.promoPercent = 0.10;
-          this.notify();
-          return true;
-        }
-        return false;
-      }
-
-      getSummary() {
-        const subtotal = this.bag.reduce((s, i) => s + i.unitPrice * i.qty, 0);
-        const discount = Math.round(subtotal * this.promoPercent);
-        const net = subtotal - discount;
-        const shipping = net === 0 ? 0 : (net >= 15000 ? 0 : 250);
-        const total = net + shipping;
-        const totalQty = this.bag.reduce((s, i) => s + i.qty, 0);
-        return { subtotal, discount, shipping, total, totalQty };
-      }
-
-      createOrder(customer) {
-        const summary = this.getSummary();
-        const order = {
-          orderId: "ZN-" + Math.floor(100000 + Math.random() * 900000),
-          date: new Date().toLocaleDateString("en-PK", { day: "numeric", month: "short", year: "numeric" }),
-          customer,
-          items: [...this.bag],
-          total: summary.total,
-          status: "Confirmed (Preparing Dispatch)"
-        };
-        this.orders.unshift(order);
-        this.bag = [];
-        this.promoPercent = 0;
-        this.notify();
-        return order;
-      }
-    }
-
-    /* =========================================================================
-       4. UI CONTROLLER
-       ========================================================================= */
-    const repo = new CatalogRepository();
-    const store = new BagStore();
-
-    let currentCategory = "All";
-    let maxBudget = 90000;
-    let onlyWishlist = false;
-
-    const pkr = n => "Rs. " + n.toLocaleString("en-PK");
-
-    function renderStore() {
-      const fabric = document.getElementById("fabricSelect").value;
-      const sort = document.getElementById("sortSelect").value;
-      const query = document.getElementById("searchBox").value.trim().toLowerCase();
-
-      let list = repo.getAll().filter(item => {
-        const matchCat = currentCategory === "All" || item.category === currentCategory;
-        const matchFab = fabric === "All" || item.fabric === fabric;
-        const matchPrice = item.price <= maxBudget;
-        const matchWish = !onlyWishlist || store.wishlist.includes(item.id);
-        const matchQuery = !query ||
-          item.name.toLowerCase().includes(query) ||
-          item.fabric.toLowerCase().includes(query) ||
-          item.category.toLowerCase().includes(query);
-        return matchCat && matchFab && matchPrice && matchWish && matchQuery;
-      });
-
-      if (sort === "asc") list.sort((a, b) => a.price - b.price);
-      if (sort === "desc") list.sort((a, b) => b.price - a.price);
-
-      document.getElementById("catalogHeading").textContent = onlyWishlist
-        ? "My Saved Wishlist"
-        : (currentCategory === "All" ? "All Collections" : currentCategory);
-      document.getElementById("itemCounter").textContent = `Showing ${list.length} outfit${list.length !== 1 ? "s" : ""}`;
-
-      const grid = document.getElementById("catalogGrid");
-      if (list.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; padding:40px; border-radius:12px; text-align:center; border:1px solid var(--border);">
-          <h3 style="color:var(--primary); font-size:1.5rem;">No dresses found</h3>
-          <p style="color:var(--muted); margin:8px 0 14px;">Try resetting filters or clearing your search.</p>
-          <button class="btn-quick-add" onclick="resetAllFilters()">Reset Filters</button>
-        </div>`;
-        return;
-      }
-
-      grid.innerHTML = list.map(item => {
-        const discountPct = Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100);
-        const isLiked = store.wishlist.includes(item.id);
-        return `
-          <article class="product-card">
-            <div class="art-box" onclick="openProductDetail('${item.id}')">
-              <span class="tag-left">${item.badge}</span>
-              <span class="tag-discount">${discountPct}% OFF</span>
-              <button class="wish-btn ${isLiked ? "liked" : ""}" onclick="event.stopPropagation(); handleWishlist('${item.id}')">
-                ${isLiked ? "♥" : "♡"}
-              </button>
-              ${generateOutfitArtwork(item)}
-            </div>
-            <div class="card-content">
-              <div class="meta-line">${item.category} •${item.fabric}</div>
-              <h3 class="dress-name" onclick="openProductDetail('${item.id}')">${item.name}</h3>
-              <p class="dress-specs">${item.specs}</p>
-              <div class="price-row">
-                <span class="current-price">${pkr(item.price)}</span>
-                <span class="old-price">${pkr(item.oldPrice)}</span>
-              </div>
-              <div class="card-actions">
-                <button class="btn-quick-add" onclick="quickAdd('${item.id}')">+ Add to Bag</button>
-                <button class="btn-details" onclick="openProductDetail('${item.id}')">Customize</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function quickAdd(id) {
-      const product = repo.findById(id);
-      store.addToBag(product);
-      toast(`${product.name} added to your bag!`);
-    }
-
-    function handleWishlist(id) {
-      store.toggleWish(id);
-      renderStore();
-    }
-
-    /* Product Detail & Customizer Modal */
-    let modalItem = null;
-    let modalConfig = { stitchType: "Unstitched", size: "M", heavyDupatta: false };
-
-    function openProductDetail(id) {
-      modalItem = repo.findById(id);
-      modalConfig = { stitchType: "Unstitched", size: "M", heavyDupatta: false };
-      renderDetailModal();
-      openModal("detailModal");
-    }
-
-    function renderDetailModal() {
-      const p = modalItem;
-      const livePrice = OutfitPricingDecorator.computePrice(p.price, modalConfig);
-
-      document.getElementById("detailModalBody").innerHTML = `
-        <div class="detail-art">${generateOutfitArtwork(p)}</div>
-        <div>
-          <span class="meta-line">${p.category} •${p.fabric}</span>
-          <h2 style="font-size:2rem; color:var(--primary); margin:4px 0 8px;">${p.name}</h2>
-          <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;">${p.specs}</p>
-
-          <div class="opt-block">
-            <label>1. Stitching Preference:</label>
-            <div class="pill-group">
-              <div class="choice-pill ${modalConfig.stitchType === "Unstitched" ? "active" : ""}" onclick="updateModalConfig('stitchType', 'Unstitched')">
-                Unstitched Fabric (Base Price)
-              </div>
-              <div class="choice-pill ${modalConfig.stitchType === "Custom Stitched" ? "active" : ""}" onclick="updateModalConfig('stitchType', 'Custom Stitched')">
-                Custom Stitched (+Rs. 3,500)
-              </div>
-            </div>
-          </div>
-
-          ${modalConfig.stitchType === "Custom Stitched" ? `
-            <div class="opt-block">
-              <label>2. Select Tailored Size:</label>
-              <div class="pill-group">
-                ${["XS", "S", "M", "L", "XL"].map(s => `
-                  <div class="choice-pill ${modalConfig.size === s ? "active" : ""}" onclick="updateModalConfig('size', '${s}')">${s}</div>
-                `).join("")}
-              </div>
-            </div>
-          ` : ""}
-
-          <div class="opt-block">
-            <label class="addon-box">
-              <input type="checkbox" ${modalConfig.heavyDupatta ? "checked" : ""} onchange="updateModalConfig('heavyDupatta', this.checked)" />
-              Add Extra Heavy Bridal Organza Dupatta (+Rs. 2,500)
-            </label>
-          </div>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; padding-top:14px; border-top:1px solid var(--border);">
-            <div>
-              <small style="color:var(--muted); display:block;">Final Outfit Price</small>
-              <strong style="font-size:1.45rem; color:var(--primary);">${pkr(livePrice)}</strong>
-            </div>
-            <button class="btn-gold" onclick="addCustomizedToBag()">Add Customized Dress to Bag</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function updateModalConfig(key, value) {
-      modalConfig[key] = value;
-      renderDetailModal();
-    }
-
-    function addCustomizedToBag() {
-      store.addToBag(modalItem, modalConfig);
-      closeModal("detailModal");
-      openCart(true);
-      toast("Customized outfit added to bag!");
-    }
-
-    /* Observer UI Sync for Bag & Orders */
-    function syncUIWithStore(s) {
-      const { subtotal, discount, shipping, total, totalQty } = s.getSummary();
-      document.getElementById("bagCount").textContent = totalQty;
-      document.getElementById("wishCount").textContent = s.wishlist.length;
-      document.getElementById("orderCountTab").textContent = s.orders.length;
-
-      const shipBanner = document.getElementById("shipProgress");
-      if (subtotal === 0) {
-        shipBanner.textContent = "Your bag is empty. Add Lehngas or Unstitched suits!";
-      } else if (subtotal - discount >= 15000) {
-        shipBanner.textContent = "✓ You unlocked FREE Nationwide Delivery!";
-      } else {
-        shipBanner.textContent = `Add ${pkr(15000 - (subtotal - discount))} more for FREE Delivery!`;
-      }
-
-      const listEl = document.getElementById("bagItemsList");
-      const footerEl = document.getElementById("bagFooter");
-
-      if (s.bag.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center; padding:50px 10px; color:var(--muted);">
-          <p style="font-size:1rem; font-weight:600; margin-bottom:6px;">Your shopping bag is empty</p>
-          <p style="font-size:0.84rem;">Click "+ Add to Bag" on any Lehnga or Unstitched suit to start shopping.</p>
-        </div>`;
-        footerEl.style.display = "none";
-      } else {
-        footerEl.style.display = "block";
-        listEl.innerHTML = s.bag.map(item => `
-          <div class="bag-item">
-            <div class="bag-thumb">${generateOutfitArtwork(item)}</div>
-            <div class="bag-info">
-              <div class="bag-title">${item.name}</div>
-              <div class="bag-sub">${item.stitchType} • ${item.size}${item.heavyDupatta ? "• +Bridal Dupatta" : ""}</div>
-              <div style="font-weight:700; color:var(--primary); font-size:0.88rem; margin-top:2px;">${pkr(item.unitPrice * item.qty)}</div>
-              <div class="bag-controls">
-                <div class="qty-box">
-                  <button class="q-btn" onclick="store.changeQty('${item.key}', -1)">-</button>
-                  <span style="font-size:0.85rem; font-weight:700;">${item.qty}</span>
-                  <button class="q-btn" onclick="store.changeQty('${item.key}', 1)">+</button>
-                </div>
-                <button class="del-btn" onclick="store.removeItem('${item.key}')">Remove</button>
-              </div>
-            </div>
-          </div>
-        `).join("");
-
-        document.getElementById("sumSubtotal").textContent = pkr(subtotal);
-        document.getElementById("sumDiscount").textContent = "- " + pkr(discount);
-        document.getElementById("sumShipping").textContent = shipping === 0 ? "FREE" : pkr(shipping);
-        document.getElementById("sumGrand").textContent = pkr(total);
-      }
-
-      renderOrdersList(s.orders);
-    }
-
-    store.subscribe(syncUIWithStore);
-
-    function applyCoupon() {
-      const code = document.getElementById("couponField").value;
-      if (store.applyCoupon(code)) {
-        toast("Coupon NOOR10 applied! 10% Discount added.");
-      } else {
-        toast("Invalid code. Use NOOR10");
-      }
-    }
-
-    function submitOrder() {
-      const name = document.getElementById("buyerName").value.trim();
-      const phone = document.getElementById("buyerPhone").value.trim();
-      const address = document.getElementById("buyerCityAddress").value.trim();
-
-      if (!name || !phone || !address) {
-        toast("Please enter Name, Phone & Delivery Address.");
-        return;
-      }
-
-      const order = store.createOrder({ name, phone, address });
-      openCart(false);
-
-      document.getElementById("receiptBody").innerHTML = `
-        <div style="text-align:center; margin-bottom:14px;">
-          <span style="background:#e6f6ed; color:var(--success); padding:5px 14px; border-radius:999px; font-size:0.8rem; font-weight:700;">✓ Order Successfully Placed</span>
-          <h2 style="font-size:2rem; color:var(--primary); margin-top:8px;">Shukriya, ${order.customer.name}!</h2>
-          <p style="font-size:0.85rem; color:var(--muted);">Order ID: <strong>${order.orderId}</strong> •${order.date}</p>
-        </div>
-        <div style="background:var(--bg); padding:12px; border-radius:10px; font-size:0.85rem; margin-bottom:12px;">
-          <strong>Deliver To:</strong> ${order.customer.name} (${order.customer.phone})<br>${order.customer.address}
-        </div>
-        <div style="font-size:0.85rem; margin-bottom:12px;">
-          <strong>Ordered Dresses:</strong><br>
-          ${order.items.map(i => `• ${i.name} (${i.size}) x${i.qty} — ${pkr(i.unitPrice * i.qty)}`).join("<br>")}
-        </div>
-        <div class="grand-row">
-          <span>Cash on Delivery Payable</span>
-          <span>${pkr(order.total)}</span>
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button class="btn-gold" onclick="window.print()">Print Receipt</button>
-          <button class="btn-details" onclick="closeModal('receiptModal'); switchView('orders')">Track My Order</button>
-        </div>
-      `;
-      openModal("receiptModal");
-    }
-
-    function renderOrdersList(orders) {
-      const container = document.getElementById("ordersList");
-      if (orders.length === 0) {
-        container.innerHTML = `<p style="color:var(--muted); padding:20px 0;">You haven't placed any orders yet. Add dresses to your bag and checkout without login!</p>`;
-        return;
-      }
-      container.innerHTML = orders.map(o => `
-        <div class="order-card">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-            <div>
-              <strong style="color:var(--primary); font-size:1.05rem;">Order #${o.orderId}</strong>
-              <span style="font-size:0.82rem; color:var(--muted); margin-left:8px;">Placed on ${o.date}</span>
-            </div>
-            <span style="background:#e6f6ed; color:var(--success); padding:3px 10px; border-radius:999px; font-size:0.78rem; font
+  <main class="main-container">
+    <div class="section-bar">
+      <h2 id="headingTitle">All Dresses</h2>
+      <div class="filter-controls">
+        <select id="fabricSelect" onchange="renderProducts()">
+          <option value="All">All Fabrics</option>
+          <option value="Velvet">Micro Velvet</option>
+          <option value="Raw Silk">Korean Raw Silk</option>
+          <option value="Chiffon">Pure Chiffon</option>
+          <option value="Lawn">Embroidered Lawn</option>
+        </select>
+        <select id="sortSelect" onchange="renderProducts()">
+          <option value="default">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value
