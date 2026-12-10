@@ -3,26 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zari & Noor | Bridal Lehngas & Unstitched Suits</title>
+  <title>Zari & Noor — Ladies Dresses & Unstitched Store</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background: #fdf9f4; color: #221a1c; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: #faf6f2; color: #222; }
 
-    /* Top Offer Bar */
-    .top-strip {
-      background: #4a0e1d;
-      color: #f9e6c1;
-      text-align: center;
-      padding: 8px 12px;
-      font-size: 13px;
-    }
-    .top-strip b { color: #e5b84b; }
-
-    /* Navbar */
-    .navbar {
-      background: #ffffff;
-      border-bottom: 1px solid #eaded3;
-      padding: 14px 5%;
+    /* Header */
+    header {
+      background: #5c1426;
+      color: #fff;
+      padding: 15px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -30,109 +20,40 @@
       gap: 12px;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 50;
     }
-    .logo { font-size: 26px; font-weight: 800; color: #6b152a; letter-spacing: 0.5px; }
-    .logo span { color: #c89628; }
-
-    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn {
-      background: #f6efe7;
-      border: 1px solid #e4d5c6;
-      padding: 8px 15px;
-      border-radius: 20px;
+    .logo { font-size: 24px; font-weight: bold; }
+    .logo span { color: #f3c65f; }
+    .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btns button {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
       font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      color: #3a262b;
     }
-    .tab-btn.active, .tab-btn:hover {
-      background: #6b152a;
-      color: #ffffff;
-      border-color: #6b152a;
+    .nav-btns button.active, .nav-btns button:hover {
+      background: #f3c65f;
+      color: #222;
+      font-weight: bold;
+      border-color: #f3c65f;
     }
-
-    .nav-right { display: flex; gap: 10px; align-items: center; }
-    .search-box {
-      padding: 8px 14px;
-      border: 1px solid #d9c8b8;
-      border-radius: 20px;
-      font-size: 13px;
-      width: 210px;
-      outline: none;
-    }
-    .cart-button {
-      background: #6b152a;
-      color: #fff;
+    .bag-btn {
+      background: #f3c65f;
+      color: #222;
       border: none;
-      padding: 9px 18px;
-      border-radius: 20px;
-      font-weight: 700;
-      font-size: 14px;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: bold;
       cursor: pointer;
-    }
-    .cart-badge {
-      background: #e5b84b;
-      color: #241604;
-      padding: 2px 8px;
-      border-radius: 12px;
-      margin-left: 5px;
-      font-size: 12px;
+      font-size: 14px;
     }
 
-    /* Hero Banner */
-    .hero {
-      background: linear-gradient(120deg, #4a0e1d, #7a1c33, #9c6b21);
-      color: #fff;
-      padding: 42px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .hero-text { max-width: 620px; }
-    .hero-tag {
-      display: inline-block;
-      background: rgba(255,255,255,0.15);
-      border: 1px solid #e5b84b;
-      color: #fae19e;
-      padding: 4px 12px;
-      border-radius: 15px;
-      font-size: 12px;
-      margin-bottom: 10px;
-    }
-    .hero h1 { font-size: 36px; margin-bottom: 10px; line-height: 1.2; }
-    .hero p { font-size: 15px; color: #f3e4e7; margin-bottom: 18px; }
-    .btn-gold {
-      background: #e5b84b;
-      color: #221403;
-      border: none;
-      padding: 11px 22px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 14px;
-    }
-    .btn-white {
-      background: transparent;
-      color: #fff;
-      border: 1px solid #fff;
-      padding: 11px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 14px;
-      margin-left: 8px;
-    }
-
-    /* Main Container */
-    .main-container {
-      max-width: 1320px;
-      margin: 28px auto;
-      padding: 0 5%;
-    }
-    .section-bar {
+    /* Container */
+    .container { max-width: 1200px; margin: 25px auto; padding: 0 5%; }
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -140,306 +61,375 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-    .section-bar h2 { font-size: 26px; color: #6b152a; }
-    .filter-controls { display: flex; gap: 10px; flex-wrap: wrap; }
-    .filter-controls select {
-      padding: 8px 12px;
-      border: 1px solid #d9c8b8;
-      border-radius: 8px;
-      background: #fff;
-      font-size: 13px;
-    }
+    .top-bar h1 { font-size: 26px; color: #5c1426; }
 
-    /* Product Cards Grid */
-    .products-grid {
+    /* Products Grid */
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
     }
     .card {
-      background: #ffffff;
-      border: 1px solid #eaded3;
-      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #e5d8cc;
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
-      transition: transform 0.2s;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
     }
-    .card:hover { transform: translateY(-4px); }
-    .img-holder {
-      position: relative;
-      height: 310px;
-      background: #efe5dc;
-      overflow: hidden;
-    }
-    .img-holder img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .badge-top {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: #6b152a;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 12px;
-    }
-    .badge-off {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: #e5b84b;
-      color: #1f1303;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-    .card-body {
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .cat-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #b8841e;
-      text-transform: uppercase;
-    }
-    .title {
-      font-size: 17px;
-      font-weight: 700;
-      margin: 4px 0 6px;
-      color: #221a1c;
-    }
-    .desc {
-      font-size: 13px;
-      color: #665a5d;
-      margin-bottom: 12px;
-      flex: 1;
-    }
-    .price-area {
+    .pic-box {
+      height: 220px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
+      justify-content: center;
+      padding: 12px;
     }
-    .price-now { font-size: 18px; font-weight: 800; color: #6b152a; }
-    .price-old { font-size: 13px; color: #8c7f82; text-decoration: line-through; }
+    .card-body { padding: 15px; display: flex; flex-direction: column; flex: 1; }
+    .tag { font-size: 11px; font-weight: bold; color: #9c6b19; text-transform: uppercase; }
+    .card-body h3 { font-size: 18px; margin: 5px 0; color: #222; }
+    .card-body p { font-size: 13px; color: #555; margin-bottom: 12px; flex: 1; }
+    .price { font-size: 18px; font-weight: bold; color: #5c1426; margin-bottom: 10px; }
 
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-add {
-      background: #6b152a;
+    .choice-row { margin-bottom: 10px; }
+    .choice-row label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 4px; color: #444; }
+    .choice-row select {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .add-btn {
+      width: 100%;
+      background: #5c1426;
       color: #fff;
       border: none;
-      padding: 9px;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 13px;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: bold;
       cursor: pointer;
+      font-size: 14px;
     }
-    .btn-add:hover { background: #4a0e1d; }
-    .btn-opt {
-      background: #fdf9f4;
-      color: #6b152a;
-      border: 1px solid #6b152a;
-      padding: 9px;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
+    .add-btn:hover { background: #3e0b18; }
 
     /* Cart Drawer */
-    .cart-overlay {
+    .cart-bg {
       position: fixed;
       inset: 0;
       background: rgba(0,0,0,0.5);
       display: none;
       justify-content: flex-end;
-      z-index: 200;
+      z-index: 100;
     }
-    .cart-overlay.open { display: flex; }
-    .cart-drawer {
+    .cart-bg.show { display: flex; }
+    .cart-box {
       width: 100%;
-      max-width: 430px;
+      max-width: 400px;
       background: #fff;
       height: 100%;
       padding: 20px;
       display: flex;
       flex-direction: column;
+      overflow-y: auto;
     }
-    .cart-header {
+    .cart-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #eaded3;
+      border-bottom: 1px solid #ddd;
       padding-bottom: 10px;
+      margin-bottom: 12px;
     }
     .close-btn {
-      background: #f2e8df;
+      background: #eee;
       border: none;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       font-size: 18px;
       cursor: pointer;
     }
-    .cart-items { flex: 1; overflow-y: auto; margin: 10px 0; }
-    .cart-row {
-      display: flex;
-      gap: 12px;
-      padding: 12px 0;
+    .cart-list { flex: 1; }
+    .cart-item {
       border-bottom: 1px solid #eee;
-      align-items: center;
+      padding: 10px 0;
+      font-size: 13px;
     }
-    .cart-row img {
-      width: 65px;
-      height: 80px;
-      object-fit: cover;
-      border-radius: 6px;
-    }
-    .cart-info { flex: 1; }
-    .cart-info h4 { font-size: 14px; margin-bottom: 3px; }
-    .cart-info small { color: #666; font-size: 12px; display: block; }
-    .qty-bar { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-    .qty-bar button {
+    .cart-item b { font-size: 14px; display: block; color: #222; }
+    .cart-item small { color: #666; display: block; margin: 3px 0; }
+    .qty-btns { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .qty-btns button {
       width: 24px;
       height: 24px;
-      border: 1px solid #ccc;
-      background: #f9f9f9;
-      border-radius: 4px;
+      border: 1px solid #bbb;
+      background: #f5f5f5;
       cursor: pointer;
       font-weight: bold;
     }
+    .rem-btn {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: #c0392b;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+    }
 
-    .checkout-area { border-top: 1px solid #eaded3; padding-top: 12px; }
-    .promo-box { display: flex; gap: 6px; margin-bottom: 10px; }
-    .promo-box input { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; }
-    .line-item { display: flex; justify-content: space-between; font-size: 14px; margin: 4px 0; }
-    .total-line {
+    .order-box { border-top: 1px solid #ddd; padding-top: 12px; margin-top: 10px; }
+    .total-txt {
       display: flex;
       justify-content: space-between;
       font-size: 17px;
-      font-weight: 800;
-      color: #6b152a;
-      border-top: 1px dashed #ccc;
-      padding-top: 8px;
-      margin: 8px 0 12px;
+      font-weight: bold;
+      color: #5c1426;
+      margin: 10px 0;
     }
-    .form-field {
+    .order-box input {
       width: 100%;
-      padding: 8px 10px;
+      padding: 8px;
       border: 1px solid #ccc;
       border-radius: 6px;
       margin-bottom: 8px;
       font-size: 13px;
     }
+    .order-btn {
+      width: 100%;
+      background: #e5b23c;
+      color: #222;
+      border: none;
+      padding: 11px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
 
-    /* Modals */
-    .modal-bg {
+    /* Receipt Modal */
+    .receipt-bg {
       position: fixed;
       inset: 0;
       background: rgba(0,0,0,0.6);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 300;
+      z-index: 200;
       padding: 15px;
     }
-    .modal-bg.open { display: flex; }
-    .modal-card {
+    .receipt-bg.show { display: flex; }
+    .receipt-card {
       background: #fff;
-      border-radius: 12px;
-      max-width: 720px;
+      padding: 24px;
+      border-radius: 10px;
+      max-width: 440px;
       width: 100%;
-      padding: 22px;
-      position: relative;
-      max-height: 90vh;
-      overflow-y: auto;
+      font-size: 14px;
     }
-    .modal-flex { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; }
-    .modal-flex img { width: 100%; height: 320px; object-fit: cover; border-radius: 8px; }
-    .pill-btn {
-      padding: 7px 13px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      background: #f9f5f0;
-      cursor: pointer;
-      font-size: 13px;
-      margin-right: 6px;
-      margin-top: 6px;
-    }
-    .pill-btn.selected { background: #6b152a; color: #fff; border-color: #6b152a; }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #221a1c;
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 20px;
-      font-size: 13px;
-      display: none;
-      z-index: 500;
-    }
-
-    @media (max-width: 768px) {
-      .modal-flex { grid-template-columns: 1fr; }
-    }
+    .receipt-card h2 { color: #1e7e48; margin-bottom: 8px; }
   </style>
 </head>
 <body>
 
-  <div class="top-strip">
-    Free Nationwide Delivery Above Rs. 15,000 | Use Coupon <b>NOOR10</b> for 10% OFF
-  </div>
-
-  <header class="navbar">
-    <div class="logo">Zari <span>&</span> Noor</div>
-    <div class="nav-tabs">
-      <button class="tab-btn active" onclick="filterCategory('All', this)">All Dresses</button>
-      <button class="tab-btn" onclick="filterCategory('Bridal Lehnga', this)">Bridal Lehngas</button>
-      <button class="tab-btn" onclick="filterCategory('Unstitched 3-Piece', this)">Unstitched Suits</button>
-      <button class="tab-btn" onclick="filterCategory('Festive Wear', this)">Festive & Ghararas</button>
+  <header>
+    <div class="logo">Zari <span>&</span> Noor Dresses</div>
+    <div class="nav-btns">
+      <button class="active" onclick="setCat('All', this)">All</button>
+      <button onclick="setCat('Bridal Lehnga', this)">Bridal Lehngas</button>
+      <button onclick="setCat('Unstitched', this)">Unstitched Suits</button>
+      <button onclick="setCat('Festive', this)">Festive Wear</button>
     </div>
-    <div class="nav-right">
-      <input type="text" class="search-box" id="searchInput" placeholder="Search lehnga, velvet, lawn..." onkeyup="renderProducts()" />
-      <button class="cart-button" onclick="toggleCart(true)">Bag <span class="cart-badge" id="cartCount">0</span></button>
-    </div>
+    <button class="bag-btn" onclick="openBag(true)">Cart (<span id="bagCount">0</span>)</button>
   </header>
 
-  <section class="hero">
-    <div class="hero-text">
-      <span class="hero-tag">BRIDAL & UNSTITCHED COLLECTION 2026</span>
-      <h1>Luxury Bridal Lehngas & Unstitched 3-Piece Suits</h1>
-      <p>Shop handcrafted zardozi bridal lehngas, velvet shawls, and embroidered unstitched lawn & raw silk suits. Select unstitched fabric or custom-tailored stitching with instant Cash on Delivery—no login required.</p>
-      <button class="btn-gold" onclick="filterCategory('Bridal Lehnga')">Shop Bridal Lehngas</button>
-      <button class="btn-white" onclick="openModal('saModal')">SA Architecture Info</button>
+  <div class="container">
+    <div class="top-bar">
+      <h1 id="pageTitle">All Dresses</h1>
+      <span id="countText" style="color:#555; font-size:14px;"></span>
     </div>
-  </section>
+    <div class="grid" id="grid"></div>
+  </div>
 
-  <main class="main-container">
-    <div class="section-bar">
-      <h2 id="headingTitle">All Dresses</h2>
-      <div class="filter-controls">
-        <select id="fabricSelect" onchange="renderProducts()">
-          <option value="All">All Fabrics</option>
-          <option value="Velvet">Micro Velvet</option>
-          <option value="Raw Silk">Korean Raw Silk</option>
-          <option value="Chiffon">Pure Chiffon</option>
-          <option value="Lawn">Embroidered Lawn</option>
-        </select>
-        <select id="sortSelect" onchange="renderProducts()">
-          <option value="default">Sort: Featured</option>
-          <option value="low">Price: Low to High</option>
-          <option value
+  <!-- Cart Drawer -->
+  <div class="cart-bg" id="cartBg">
+    <div class="cart-box">
+      <div class="cart-head">
+        <h3>Shopping Cart</h3>
+        <button class="close-btn" onclick="openBag(false)">×</button>
+      </div>
+      <div class="cart-list" id="cartList"></div>
+      <div class="order-box" id="orderBox">
+        <div class="total-txt">
+          <span>Total (Incl. Rs. 250 Delivery):</span>
+          <span id="grandTotal">Rs. 0</span>
+        </div>
+        <input type="text" id="cName" placeholder="Your Full Name *" />
+        <input type="text" id="cPhone" placeholder="Phone / WhatsApp *" />
+        <input type="text" id="cAddress" placeholder="Address & City *" />
+        <button class="order-btn" onclick="placeOrder()">Place Order Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div class="receipt-bg" id="receiptBg">
+    <div class="receipt-card" id="receiptBody"></div>
+  </div>
+
+  <script>
+    var dresses = [
+      {
+        id: 1,
+        name: "Crimson Velvet Bridal Lehnga",
+        cat: "Bridal Lehnga",
+        price: 75000,
+        bg: "#6b1226",
+        color: "#f3c65f",
+        desc: "Heavy zardozi embroidered velvet lehnga, blouse & organza dupatta."
+      },
+      {
+        id: 2,
+        name: "Emerald Silk Bridal Lehnga",
+        cat: "Bridal Lehnga",
+        price: 62000,
+        bg: "#124b3a",
+        color: "#f3c65f",
+        desc: "Pure raw silk flared lehnga with gold dabka border & net dupatta."
+      },
+      {
+        id: 3,
+        name: "Rose Lawn Unstitched 3-Piece",
+        cat: "Unstitched",
+        price: 5500,
+        bg: "#8f2d4c",
+        color: "#ffe39f",
+        desc: "3-piece unstitched embroidered lawn shirt, trouser & silk dupatta."
+      },
+      {
+        id: 4,
+        name: "Banarasi Silk Unstitched 3-Piece",
+        cat: "Unstitched",
+        price: 10500,
+        bg: "#854909",
+        color: "#ffe39f",
+        desc: "Unstitched jacquard raw silk suit with tissue dupatta."
+      },
+      {
+        id: 5,
+        name: "Plum Velvet Unstitched Shawl Suit",
+        cat: "Unstitched",
+        price: 13500,
+        bg: "#4a1742",
+        color: "#f3c65f",
+        desc: "Unstitched micro velvet suit with 4-side embroidered shawl."
+      },
+      {
+        id: 6,
+        name: "Ivory Gold Festive Gharara",
+        cat: "Festive",
+        price: 19500,
+        bg: "#6e5332",
+        color: "#ffe8a3",
+        desc: "Festive short shirt with flared gharara & embroidered dupatta."
+      }
+    ];
+
+    var activeCat = "All";
+    var cart = [];
+
+    function dressSvg(d) {
+      return '<div class="pic-box" style="background:' + d.bg + ';">' +
+        '<svg width="160" height="190" viewBox="0 0 160 190">' +
+          '<path d="M58 20 L102 20 L110 58 L50 58 Z" fill="none" stroke="' + d.color + '" stroke-width="3"/>' +
+          '<path d="M50 64 L110 64 L142 172 L18 172 Z" fill="rgba(255,255,255,0.08)" stroke="' + d.color + '" stroke-width="3"/>' +
+          '<line x1="22" y1="156" x2="138" y2="156" stroke="' + d.color + '" stroke-width="5"/>' +
+          '<text x="80" y="118" fill="' + d.color + '" font-size="11" font-weight="bold" text-anchor="middle">' + d.cat.toUpperCase() + '</text>' +
+        '</svg>' +
+      '</div>';
+    }
+
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.getElementById("pageTitle").innerText = cat === "All" ? "All Dresses" : cat;
+      var btns = document.querySelectorAll(".nav-btns button");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+      if (btn) btn.classList.add("active");
+      renderGrid();
+    }
+
+    function renderGrid() {
+      var list = dresses.filter(function(d) {
+        return activeCat === "All" || d.cat === activeCat;
+      });
+      document.getElementById("countText").innerText = list.length + " items available";
+
+      var html = "";
+      for (var i = 0; i < list.length; i++) {
+        var d = list[i];
+        html += '<div class="card">' +
+          dressSvg(d) +
+          '<div class="card-body">' +
+            '<span class="tag">' + d.cat + '</span>' +
+            '<h3>' + d.name + '</h3>' +
+            '<p>' + d.desc + '</p>' +
+            '<div class="price">Rs. ' + d.price.toLocaleString() + '</div>' +
+            '<div class="choice-row">' +
+              '<label>Stitching / Size Choice:</label>' +
+              '<select id="choice-' + d.id + '">' +
+                '<option value="Unstitched Fabric (+Rs. 0)|0">Unstitched Fabric (Rs. 0 extra)</option>' +
+                '<option value="Stitched - Small (+Rs. 3,000)|3000">Stitched - Small (+Rs. 3,000)</option>' +
+                '<option value="Stitched - Medium (+Rs. 3,000)|3000">Stitched - Medium (+Rs. 3,000)</option>' +
+                '<option value="Stitched - Large (+Rs. 3,000)|3000">Stitched - Large (+Rs. 3,000)</option>' +
+              '</select>' +
+            '</div>' +
+            '<button class="add-btn" onclick="addItem(' + d.id + ')">Add to Cart</button>' +
+          '</div>' +
+        '</div>';
+      }
+      document.getElementById("grid").innerHTML = html;
+    }
+
+    function addItem(id) {
+      var prod = dresses.find(function(x) { return x.id === id; });
+      var raw = document.getElementById("choice-" + id).value.split("|");
+      var choiceName = raw[0];
+      var extraCost = Number(raw[1]);
+      var finalPrice = prod.price + extraCost;
+
+      var found = cart.find(function(c) { return c.name === prod.name && c.choice === choiceName; });
+      if (found) {
+        found.qty += 1;
+      } else {
+        cart.push({ name: prod.name, choice: choiceName, price: finalPrice, qty: 1 });
+      }
+      renderCart();
+      openBag(true);
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      var totalQty = 0;
+      var subtotal = 0;
+      for (var i = 0; i < cart.length; i++) {
+        totalQty += cart[i].qty;
+        subtotal += cart[i].price * cart[i].qty;
+      }
+      document.getElementById("bagCount").innerText = totalQty;
+
+      var listEl = document.getElementById("cartList");
+      var orderBox = document.getElementById("orderBox");
+
+      if (cart.length === 0) {
+        listEl.innerHTML = "<p style='color:#666; margin-top:30px; text-align:center;'>Cart kh
