@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zari & Noor — Bridal Lehngas & Unstitched Couture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6b1d2f;       /* Royal Maroon */
+      --primary-dark: #4a111f;
+      --accent: #c59b27;        /* Antique Gold */
+      --bg: #fdfaf6;            /* Warm Ivory */
+      --card-bg: #ffffff;
+      --text: #221c1d;
+      --muted: #6e6365;
+      --border: #eadfd5;
+      --success: #1f7a4c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    h1, h2, h3, .brand-font {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Top Announcement Bar */
+    .top-bar {
+      background: var(--primary-dark);
+      color: #f8e8c8;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+    .top-bar span { color: var(--accent); font-weight: 700; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    .logo span { color: var(--accent); }
+
+    .search-box {
+      flex: 1;
+      max-width: 420px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .arch-badge {
+      font-size: 0.75rem;
+      background: #f5ece0;
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .cart-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+    .cart-btn:hover { background: var(--primary-dark); }
+    .cart-count {
+      background: var(--accent);
+      color: #1d1405;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(120deg, #4a111f 0%, #7d2238 60%, #9b6b23 100%);
+      color: #fff;
+      padding: 56px 5%;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 32px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(197, 155, 39, 0.2);
+      border: 1px solid var(--accent);
+      color: #f9df95;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .hero h1 {
+      font-size: 3.1rem;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: #f2e6e8;
+      max-width: 540px;
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--accent);
+      color: #1f1404;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.5);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-card h3 { font-size: 1.5rem; color: #f9df95; margin-bottom: 8px; }
+    .hero-card ul { list-style: none; font-size: 0.9rem; color: #f6ecee; }
+    .hero-card li { margin: 8px 0; }
+
+    /* Main Layout */
+    .container {
+      max-width: 1320px;
+      margin: 36px auto;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+    }
+
+    /* Filters Sidebar */
+    .sidebar {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      height: fit-content;
+      position: sticky;
+      top: 86px;
+    }
+    .filter-group { margin-bottom: 22px; }
+    .filter-group h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .filter-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 4px;
+      transition: 0.15s;
+    }
+    .filter-btn:hover { background: #f8f1ea; }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    select, input[type="range"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+    }
+    .price-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Product Grid Header */
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .catalog-header h2 { font-size: 2rem; color: var(--primary); }
+    .result-count { color: var(--muted); font-size: 0.9rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    /* Product Card */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(74, 17, 31, 0.08);
+    }
+    .card-img-wrap {
+      position: relative;
+      height: 310px;
+      overflow: hidden;
+      background: #f3eae2;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .card:hover .card-img-wrap img { transform: scale(1.06); }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .fabric-tag {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(255,255,255,0.92);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .card-title {
+      font-size: 1.25rem;
+      margin: 4px 0 6px;
+      color: var(--text);
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      gap: 8px;
+    }
+    .price {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .price small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .btn-customize {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-customize:hover { background: var(--primary-dark); }
+
+    /* Modal (Customizer & Architecture Info) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 10, 12, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: #f4ece6;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .customizer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .customizer-grid img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .option-group { margin: 14px 0; }
+    .option-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+    .radio-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      background: var(--bg);
+    }
+    .pill.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .addon-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fbf6ee;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px dashed var(--accent);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    /* Slide-Out Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 250;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 430px;
+      background: #fff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+    }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .shipping-bar {
+      background: #f6efe4;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      margin: 12px 0;
+      text-align: center;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      margin: 8px 0;
+    }
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .cart-item img {
+      width: 64px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-title { font-weight: 700; font-size: 0.92rem; }
+    .cart-item-meta { font-size: 0.78rem; color: var(--muted); }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* Checkout Form inside Drawer */
+    .checkout-box {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .promo-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .promo-row input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .guest-form input {
+      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin: 4px 0;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      margin: 8px 0 12px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      z-index: 400;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .container { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .customizer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="top-bar">
+    Free Nationwide Delivery on Orders Above Rs. 15,000 | Use Code <span>NOOR10</span> for 10% OFF
+  </div>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo">Zari <span>&</span> Noor</a>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search bridal lehngas, velvet, lawn unstitched..." />
+    </div>
+    <div class="nav-actions">
+      <button class="arch-badge" onclick="openArchModal()">SA Architecture Info</button>
+      <button class="cart-btn" onclick="toggleCart(true)">
+        Bag <span class="cart-count" id="cartBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <span class="hero-tag">Wedding & Festive Edit 2026</span>
+      <h1>Timeless Bridal Lehngas & Unstitched Heritage</h1>
+      <p>Hand-embellished zardozi lehngas, pure raw silk formals, and luxury 3-piece unstitched suits. Order unstitched fabric or customize your tailored fit—no account required.</p>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="filterByCategory('Bridal Lehnga')">Explore Bridal Lehngas</button>
+        <button class="btn-outline" onclick="filterByCategory('Unstitched 3-Piece')">Shop Unstitched</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Why Shop With Us?</h3>
+      <ul>
+        <li>✦ <strong>Unstitched or Custom Stitched:</strong> Choose your exact size & add-ons live.</li>
+        <li>✦ <strong>Zero Login Friction:</strong> Instant guest checkout with WhatsApp & PDF receipt.</li>
+        <li>✦ <strong>100% Pure Fabrics:</strong> Korean Raw Silk, Micro Velvet, Organza & Swiss Lawn.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Main Storefront -->
+  <main class="container">
+    <!-- Sidebar Filters -->
+    <aside class="sidebar">
+      <div class="filter-group">
+        <h4>Categories</h4>
+        <button class="filter-btn active" data-cat="All">All Collections</button>
+        <button class="filter-btn" data-cat="Bridal Lehnga">Bridal Lehngas</button>
+        <button class="filter-btn" data-cat="Festive Wear">Festive & Party Wear</button>
+        <button class="filter-btn" data-cat="Unstitched 3-Piece">Unstitched 3-Piece</button>
+      </div>
+
+      <div class="filter-group">
+        <h4>Fabric Type</h4>
+        <select id="fabricFilter">
+          <option value="All">All Fabrics</option>
+          <option value="Velvet">Micro Velvet</option>
+          <option value="Raw Silk">Korean Raw Silk</option>
+          <option value="Chiffon">Pure Chiffon</option>
+          <option value="Lawn">Embroidered Lawn</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <h4>Max Price: Rs. <span id="priceVal">85,000</span></h4>
+        <input type="range" id="priceRange" min="4000" max="85000" step="1000" value="85000" />
+        <div class="price-label">
+          <span>Rs. 4,000</span>
+          <span>Rs. 85,000</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Sort By</h4>
+        <select id="sortFilter">
+          <option value="featured">Featured</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+        </select>
+      </div>
+
+      <button class="btn-outline" style="width:100%; color:var(--primary); border-color:var(--primary);" onclick="resetFilters()">Reset All Filters</button>
+    </aside>
+
+    <!-- Product Grid Section -->
+    <section>
+      <div class="catalog-header">
+        <h2 id="sectionTitle">All Collections</h2>
+        <span class="result-count" id="resultCount">Showing 8 designs</span>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+  </main>
+
+  <!-- Product Customizer Modal -->
+  <div class="modal-backdrop" id="customizerModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('customizerModal')">×</button>
+      <div class="customizer-grid" id="customizerContent"></div>
+    </div>
+  </div>
+
+  <!-- Order Receipt Modal -->
+  <div class="modal-backdrop" id="receiptModal">
+    <div class="modal" style="max-width: 520px;">
+      <button class="modal-close" onclick="closeModal('receiptModal')">×</button>
+      <div id="receiptContent"></div>
+    </div>
+  </div>
+
+  <!-- Software Architecture Explanation Modal (For Viva/Presentation) -->
+  <div class="modal-backdrop" id="archModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('archModal')">×</button>
+      <h2 style="color:var(--primary); margin-bottom:10px;">Software Architecture Blueprint</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:16px;">
+        This application follows a decoupled <strong>Layered (N-Tier) Client-Side Architecture</strong> combined with classic Gang-of-Four Design Patterns:
+      </p>
+      <div style="display:grid; gap:12px; font-size:0.88rem;">
+        <div style="background:var(--bg); padding:14px; border-radius:10px; border-left:4px solid var(--primary);">
+          <strong>1. Data Access Layer (Repository Pattern):</strong> <code>ProductRepository</code> isolates catalog data from UI logic. Swapping static JSON for a REST API requires zero UI changes.
+        </div>
+        <div style="background:var(--bg); padding:14px; border-radius:10px; border-left:4px solid var(--accent);">
+          <strong>2. Business Logic Layer (Decorator Pattern):</strong> <code>PricingDecorator</code> dynamically wraps base unstitched dress prices with Custom Stitching (+Rs. 3,500) and Heavy Dupatta (+Rs. 2,500) add-ons.
+        </div>
+        <div style="background:var(--bg); padding:14px; border-radius:10px; border-left:4px solid var(--success);">
+          <strong>3. State & Event Layer (Observer Pattern + LocalStorage):</strong> <code>CartService</code> acts as a Subject notifying UI Observers (Navbar Badge, Free Shipping Progress Bar, Cart Drawer) whenever state mutates.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3 style="font-size:1.5rem; color:var(--primary);">Your Shopping Bag</h3>
+        <button class="modal-close" style="position:static;" onclick="toggleCart(false)">×</button>
+      </div>
+
+      <div class="shipping-bar" id="shippingBar">Add Rs. 15,000 more for FREE Delivery!</div>
+
+      <div class="cart-items" id="cartItemsContainer"></div>
+
+      <div class="checkout-box" id="checkoutSection">
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="Promo code (try NOOR10)" />
+          <button class="btn-customize" onclick="applyPromo()">Apply</button>
+        </div>
+
+        <div class="summary-line"><span>Subtotal</span><span id="subTotal">Rs. 0</span></div>
+        <div class="summary-line"><span>Discount</span><span id="discountAmt" style="color:var(--success);">- Rs. 0</span></div>
+        <div class="summary-line"><span>Shipping</span><span id="shippingAmt">Rs. 250</span></div>
+        <div class="summary-total"><span>Total Payable</span><span id="grandTotal">Rs. 0</span></div>
+
+        <div class="guest-form">
+          <input type="text" id="custName" placeholder="Full Name *" required />
+          <input type="text" id="custPhone" placeholder="Phone / WhatsApp Number *" required />
+          <input type="text" id="custAddress" placeholder="Delivery Address & City *" required />
+          <button class="btn-gold" style="width:100%;" onclick="placeGuestOrder()">Confirm Guest Order (COD)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Added to bag!</div>
+
+  <script>
+    /* =========================================================================
+       1. DATA ACCESS LAYER (Repository Pattern)
+       ========================================================================= */
+    class ProductRepository {
+      constructor() {
+        this.products = [
+          {
+            id: "ZN-101",
+            name: "Maharani Crimson Zardozi Lehnga",
+            category: "Bridal Lehnga",
+            fabric: "Velvet",
+            basePrice: 78000,
+            badge: "Bridal Signature",
+            image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80",
+            description: "Hand-crafted crimson micro-velvet bridal lehnga with antique gold dabka, naqshi work, and double organza border dupatta."
+          },
+          {
+            id: "ZN-102",
+            name: "Noor-e-Sahar Emerald Lehnga Choli",
+            category: "Bridal Lehnga",
+            fabric: "Raw Silk",
+            basePrice: 64000,
+            badge: "Bestseller",
+            image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80",
+            description: "Deep emerald Korean raw silk flared lehnga paired with heavily embellished blouse and scalloped net dupatta."
+          },
+          {
+            id: "ZN-103",
+            name: "Gulbahar Pastel Rose Unstitched 3-Pc",
+            category: "Unstitched 3-Piece",
+            fabric: "Lawn",
+            basePrice: 6800,
+            badge: "Unstitched",
+            image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=700&q=80",
+            description: "3-piece embroidered Swiss lawn shirt, dyed cambric trouser, and digital printed silk dupatta (4.5 meters unstitched fabric)."
+          },
+          {
+            id: "ZN-104",
+            name: "Zoya Midnight Plum Festive Suit",
+            category: "Festive Wear",
+            fabric: "Chiffon",
+            basePrice: 18500,
+            badge: "Festive Edit",
+            image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=700&q=80",
+            description: "Pure crinkle chiffon pishwas with intricate tilla and sequin neckline, raw silk trousers, and kiran lace dupatta."
+          },
+          {
+            id: "ZN-105",
+            name: "Saffron Gold Banarasi Unstitched Suit",
+            category: "Unstitched 3-Piece",
+            fabric: "Raw Silk",
+            basePrice: 11200,
+            badge: "Unstitched",
+            image: "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=700&q=80",
+            description: "Woven jacquard raw silk unstitched shirt with embroidered organza patti, plain silk trouser, and zari tissue dupatta."
+          },
+          {
+            id: "ZN-106",
+            name: "Sitara Ivory & Gold Reception Lehnga",
+            category: "Bridal Lehnga",
+            fabric: "Chiffon",
+            basePrice: 55000,
+            badge: "Walima Special",
+            image: "https://images.unsplash.com/photo-1594463750939-ebb28c3f7f75?auto=format&fit=crop&w=700&q=80",
+            description: "Ivory pure chiffon lehnga adorned with silver-gold pearl embroidery, ideal for engagement and walima receptions."
+          },
+          {
+            id: "ZN-107",
+            name: "Mehrunnisa Rust Velvet Unstitched Shawl Suit",
+            category: "Unstitched 3-Piece",
+            fabric: "Velvet",
+            basePrice: 14500,
+            badge: "Winter Luxury",
+            image: "https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?auto=format&fit=crop&w=700&q=80",
+            description: "Unstitched 5000-grade micro velvet shirt with zari gala, raw silk trouser, and four-side bordered velvet shawl."
+          },
+          {
+            id: "ZN-108",
+            name: "Chandni Mint Organza Gharara Set",
+            category: "Festive Wear",
+            fabric: "Chiffon",
+            basePrice: 22000,
+            badge: "Limited Edition",
+            image: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=700&q=80",
+            description: "Mint pastel short kurti with gota kinari work paired with traditional flared gharara and lightweight organza dupatta."
+          }
+        ];
+      }
+
+      getAll() { return this.products; }
+      getById(id) { return this.products.find(p => p.id === id); }
+    }
+
+    /* =========================================================================
+       2. BUSINESS LOGIC LAYER (Decorator Pattern + Filter Service)
+       ========================================================================= */
+    class PricingDecorator {
+      static STITCHING_FEE = 3500;
+      static HEAVY_DUPATTA_FEE = 2500;
+
+      static calculateFinalPrice(basePrice, options) {
+        let total = basePrice;
+        if (options.stitching === "Custom Stitched") total += this.STITCHING_FEE;
+        if (options.extraDupatta) total += this.HEAVY_DUPATTA_FEE;
+        return total;
+      }
